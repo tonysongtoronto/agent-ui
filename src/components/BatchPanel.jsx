@@ -141,7 +141,7 @@ export default function BatchPanel() {
             {running
               ? <button onClick={stop} style={styles.stopBtn}>⏹ 停止</button>
               : <button onClick={run} disabled={!cases.some(q=>q.trim())} style={styles.runBtn}>
-                  <Play size={13}/> 运行全部
+                  <Play size={13}/> 运行全部 
                 </button>
             }
             <button onClick={addCase} style={styles.ghostBtn}><Plus size={13}/> 添加</button>

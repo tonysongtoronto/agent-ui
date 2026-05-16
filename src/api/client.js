@@ -1,6 +1,7 @@
 // src/api/client.js
 // 所有后端接口的封装，baseUrl 从全局 store 读取
 
+
 let _baseUrl = localStorage.getItem('agentBaseUrl') || 'http://localhost:8000'
 
 export const getBaseUrl = () => _baseUrl
@@ -67,9 +68,18 @@ export function apiChatStream({ question, thread_id = '', onToken, onDone, onErr
         for (const line of lines) {
           if (!line.startsWith('data: ')) continue
           const data = line.slice(6)
-          if (data === '[DONE]') { onDone?.(resolvedThreadId); return }
-          if (data.startsWith('[ERROR]')) { onError?.(data.slice(7).trim()); return }
-          fullText += data
+
+       
+          
+          // ✅ 先判断控制指令，再处理内容
+       if (data.startsWith('[DONE')) {
+                    const tid = data.includes(':') ? data.split(':')[1].replace(']', '') : resolvedThreadId
+                     console.log('onDone tid:', tid)  
+                    onDone?.(tid); return
+                  }
+      if (data.startsWith('[ERROR]')) { onError?.(data.slice(7).trim()); return }
+          
+          fullText += data       // ← 只有普通 token 才追加
           onToken?.(data, fullText)
         }
       }

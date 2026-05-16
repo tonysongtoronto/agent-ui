@@ -6,7 +6,6 @@ import { apiNewSession, apiClearSession } from '../api/client.js'
 export default function SessionPanel() {
   const [sessions,  setSessions]  = useState([])
   const [loading,   setLoading]   = useState(false)
-  const [clearId,   setClearId]   = useState('')
   const [manualId,  setManualId]  = useState('')
   const [copied,    setCopied]    = useState(null)
   const [log,       setLog]       = useState([])
